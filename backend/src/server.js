@@ -45,6 +45,7 @@ server.on('listening', () => {
   console.log('Listening on ' + bind);
 });
 
-connectDB();
-console.log("Base de données bien chargée");
-server.listen(port);
+connectDB().then(() => {
+  console.log("Base de données bien chargée");
+  server.listen(port);
+});

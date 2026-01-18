@@ -8,6 +8,7 @@
     "node": ">=18"
   },
   "scripts": {
+    "start": "node src/server.js",
     "dev": "npm run dev:backend",
     "dev:hot-reload": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:backend": "nodemon src/server.js",

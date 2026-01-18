@@ -1,0 +1,40 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: zoo_connect_backend
+    env_file:
+      - ./backend/.env
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./backend:/usr/src/backend       # hot reload
+      - backend_node_modules:/usr/src/backend/node_modules
+    ports:
+      - "4200:4200"
+    command: npm run dev
+    depends_on:
+      - mongo
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: zoo_connect_frontend
+    volumes:
+      - ./frontend/src:/usr/src/frontend  # hot reload du statique
+    ports:
+      - "4200:4200"
+
+  mongo:
+    image: mongo:6
+    container_name: zoo_connect_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  backend_node_modules:
+  mongo_data:
