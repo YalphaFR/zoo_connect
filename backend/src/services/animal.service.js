@@ -1,10 +1,4 @@
-import { CustomError } from "../middlewares/errorHandler.js";
-
 import animalRepo from "../repositories/animal.repository.js";
-
-import { parseDate, dateIsPastFrom } from '../helpers/date.helper.js';
-
-import MESSAGES from "../constants/messages.js";
 
 export const getAnimals = async (filter) => {
     const animals = await animalRepo.readAnimals(filter);

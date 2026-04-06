@@ -24,7 +24,7 @@ export class CustomError extends Error {
   }
 }
 
-export function errorHandler(err, _req, res, _next) {
+export function errorHandler(err, _req, res) {
   const status = err?.status ?? 500;
   const message = err?.message ?? "Internal Server Error";
   respond(res, { message, status }, { error: true });

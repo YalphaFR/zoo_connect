@@ -9,7 +9,7 @@ export const userService = {
         try {
             const queryParams = new URLSearchParams(filter).toString();
             const url = queryParams ? `${API_BASE_URL}/users?${queryParams}` : `${API_BASE_URL}/users`;
-            
+
             const response = await fetch(url, {
                 method: 'GET',
                 headers: {
@@ -21,7 +21,7 @@ export const userService = {
             let payload = null;
             try {
                 payload = await response.json();
-            } catch (err) {
+            } catch {
                 // non-json response
                 payload = null;
             }
@@ -35,7 +35,7 @@ export const userService = {
             // - payload can be an array
             // - payload can be an object with a `data` array
             // - payload can be an object with numeric keys (old respond spreading)
-            const normalized = { ok: response.ok, status: response.status, data: [] , raw: payload };
+            const normalized = { ok: response.ok, status: response.status, data: [], raw: payload };
 
             if (Array.isArray(payload)) {
                 normalized.data = payload;
@@ -43,7 +43,7 @@ export const userService = {
                 normalized.data = payload.data;
             } else if (payload) {
                 // collect numeric keys if present
-                const numericKeys = Object.keys(payload).filter(k => /^\d+$/.test(k)).sort((a,b)=>a-b);
+                const numericKeys = Object.keys(payload).filter(k => /^\d+$/.test(k)).sort((a, b) => a - b);
                 if (numericKeys.length) {
                     normalized.data = numericKeys.map(k => payload[k]);
                 } else if (Array.isArray(payload.users)) {

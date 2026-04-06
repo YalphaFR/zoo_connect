@@ -20,7 +20,7 @@ const buildFeedingScheduleForCreation = (query) => {
     return { feedingScheduleInput, metadata };
 };
 
-const buildFeedingScheduleFilter = (query) => {
+/*const buildFeedingScheduleFilter = (query) => {
     const filter = {};
     const propsToVerify = ["feedingTime", "foodType", "frequency", "notes"];
 
@@ -28,7 +28,7 @@ const buildFeedingScheduleFilter = (query) => {
         if (query[key]) filter[key] = query[key];
     }
     return filter;
-};
+};*/
 
 
 

@@ -1,0 +1,33 @@
+{
+  "name": "zoo_connect",
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "description": "ZooConnect est une application web **full-stack MERN** conçue pour centraliser et structurer la gestion d’un zoo moderne : animaux, utilisateurs, événements et réservations.",
+  "main": "index.js",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "test": "npm --prefix frontend test && npm --prefix backend test",
+    "lint": "eslint .",
+    "prepare": "husky install"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^17.4.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0"
+  },
+  "lint-staged": {
+    "frontend/**/*.{js,jsx,ts,tsx}": "npm --prefix frontend run lint:fix",
+    "backend/**/*.{js,jsx,ts,tsx}": "npm --prefix backend run lint:fix"
+  }
+}

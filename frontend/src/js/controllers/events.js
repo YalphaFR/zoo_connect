@@ -1,5 +1,5 @@
 
-const API_BASE_URL = '/api'; 
+const API_BASE_URL = '/api';
 
 document.addEventListener('DOMContentLoaded', () => {
     setupEventListeners();
@@ -17,7 +17,7 @@ function setupEventListeners() {
 
     if (applyBtn) applyBtn.addEventListener('click', applyFilters);
     if (clearBtn) clearBtn.addEventListener('click', clearFilters);
-    
+
     if (listViewBtn) listViewBtn.addEventListener('click', () => switchView('list'));
     if (calendarViewBtn) calendarViewBtn.addEventListener('click', () => switchView('calendar'));
 }
@@ -78,7 +78,7 @@ async function loadEvents(filters = {}) {
  */
 function displayEvents(events) {
     const container = document.getElementById('eventsContainer');
-    
+
     if (!events || events.length === 0) {
         container.innerHTML = `
             <div class="no-events">
@@ -99,10 +99,10 @@ function displayEvents(events) {
  */
 function createEventCard(event) {
     const start = new Date(event.start_date);
-    
+
     // Formatage français pour la date et l'heure
-    const dateStr = start.toLocaleDateString('fr-FR', { 
-        day: 'numeric', month: 'short' 
+    const dateStr = start.toLocaleDateString('fr-FR', {
+        day: 'numeric', month: 'short'
     });
     const timeStr = `${start.getHours().toString().padStart(2, '0')}:${start.getMinutes().toString().padStart(2, '0')}`;
 
@@ -145,7 +145,7 @@ function clearFilters() {
     loadEvents();
 }
 
-function displayResultsSummary(events, filters) {
+function displayResultsSummary(events) {
     const resultsSection = document.getElementById('resultsSection');
     if (resultsSection) {
         resultsSection.innerHTML = `
@@ -156,7 +156,7 @@ function displayResultsSummary(events, filters) {
 }
 
 function showLoading(show) { document.getElementById('loading').style.display = show ? 'block' : 'none'; }
-function showError(msg) { 
+function showError(msg) {
     const err = document.getElementById('errorMessage');
     err.textContent = msg;
     err.style.display = 'block';

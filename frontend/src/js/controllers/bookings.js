@@ -1,4 +1,4 @@
-let currentBookingId = null;
+//let currentBookingId = null;
 let bookings = [];
 
 // Initialize on page load
@@ -15,7 +15,7 @@ function setMinDateInModal() {
   const day = String(today.getDate()).padStart(2, '0');
   const hours = String(today.getHours()).padStart(2, '0');
   const minutes = String(today.getMinutes()).padStart(2, '0');
-  
+
   const minDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
   document.getElementById('newDate').min = minDateTime;
 }
@@ -25,7 +25,7 @@ async function loadBookings() {
   const loadingEl = document.getElementById('loading');
   const containerEl = document.getElementById('bookings-container');
   const emptyEl = document.getElementById('empty-state');
-  
+
   loadingEl.style.display = 'block';
   containerEl.style.display = 'none';
   emptyEl.style.display = 'none';
@@ -122,33 +122,33 @@ function renderBookings(bookingsData) {
 }
 
 // Open reprogram modal
-function openReprogramModal(bookingId) {
+/*function openReprogramModal(bookingId) {
   currentBookingId = bookingId;
   document.getElementById('reprogramForm').reset();
   document.getElementById('reprogramModal').classList.add('active');
-}
+}*/
 
 // Close reprogram modal
 function closeReprogramModal() {
   document.getElementById('reprogramModal').classList.remove('active');
-  currentBookingId = null;
+  //currentBookingId = null;
 }
 
 // Open cancel modal
-function openCancelModal(bookingId) {
+/*function openCancelModal(bookingId) {
   currentBookingId = bookingId;
   document.getElementById('cancelForm').reset();
   document.getElementById('cancelModal').classList.add('active');
-}
+}*/
 
 // Close cancel modal
 function closeCancelModal() {
   document.getElementById('cancelModal').classList.remove('active');
-  currentBookingId = null;
+  //currentBookingId = null;
 }
 
 // Submit reprogram form
-async function submitReprogramForm() {
+/*async function submitReprogramForm() {
   const newDate = document.getElementById('newDate').value;
   const reason = document.getElementById('reason').value;
 
@@ -192,8 +192,8 @@ async function submitReprogramForm() {
     console.error('Error reprogramming booking:', error);
     showAlert(`Erreur: ${error.message}`, 'error');
   }
-}
-
+}*/
+/*
 // Submit cancel form
 async function submitCancelForm() {
   const reason = document.getElementById('cancelReason').value;
@@ -222,21 +222,21 @@ async function submitCancelForm() {
     console.error('Error cancelling booking:', error);
     showAlert(`Erreur: ${error.message}`, 'error');
   }
-}
+}*/
 
 // Format date for display
 function formatDate(dateString) {
   if (!dateString) return 'N/A';
-  
+
   const date = new Date(dateString);
-  const options = { 
-    year: 'numeric', 
-    month: 'long', 
-    day: 'numeric', 
-    hour: '2-digit', 
-    minute: '2-digit' 
+  const options = {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
   };
-  
+
   return new Intl.DateTimeFormat('fr-FR', options).format(date);
 }
 
@@ -245,21 +245,21 @@ function showAlert(message, type = 'error') {
   const alertEl = document.getElementById('alert');
   alertEl.textContent = message;
   alertEl.className = `alert show alert-${type}`;
-  
+
   setTimeout(() => {
     alertEl.classList.remove('show');
   }, 5000);
 }
-
+/*
 function getAuthToken() {
   return localStorage.getItem('token') || '';
-}
+}*/
 
 // Close modals when clicking outside
 document.addEventListener('click', (e) => {
   const reprogramModal = document.getElementById('reprogramModal');
   const cancelModal = document.getElementById('cancelModal');
-  
+
   if (e.target === reprogramModal) {
     closeReprogramModal();
   }

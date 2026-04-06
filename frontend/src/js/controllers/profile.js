@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         };
 
         if (nameInput.value) userData.name = nameInput.value;
-        if (emailInput.value) userData.email = email.value;
+        if (emailInput.value) userData.email = emailInput.value;
         if (newPasswordInput.value && newPasswordConfirmInput.value) {
             userData.newPassword = newPasswordInput.value;
             userData.newPasswordConfirmation = newPasswordConfirmInput.value;

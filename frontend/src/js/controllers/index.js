@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     logoutBtn.addEventListener("click", async () => {
         try {
-            const [response, data] = await logout();
+            const [response] = await logout();
             if (response.ok) {
                 logoutBtn.style.display = "none";
                 profileLink.style.display = "none";

@@ -23,7 +23,7 @@ export const createInvoice = async (params) => {
         try {
             const event = await eventService.findEventById(eventId);
             if (event && typeof event.price === 'number') price = event.price;
-        } catch (e) {
+        } catch {
             // ignore
         }
     }

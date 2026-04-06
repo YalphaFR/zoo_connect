@@ -1,19 +1,12 @@
-# Base image
 FROM node:20-alpine
-
-# Définir NODE_ENV par défaut
-ENV NODE_ENV=development
-
-WORKDIR /usr/src/backend
-
-# Installer nodemon globalement pour dev
-RUN npm install -g nodemon
-
-# Copier package.json et package-lock.json et installer deps
+WORKDIR /app
 COPY package*.json ./
+RUN npm install -g nodemon
 RUN npm install --legacy-peer-deps
+COPY src ./src
+USER 1001
 
-# Copier le code source
-COPY . .
+HEALTHCHECK --interval=30s --timeout=5s \
+    CMD wget -qO- http://localhost:3000/health || exit 1
 
-EXPOSE 4200
+CMD ["node", "src/server.js"]

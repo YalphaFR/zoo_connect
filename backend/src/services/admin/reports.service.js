@@ -5,20 +5,20 @@ import staffTaskRepo from "../../repositories/staffTask.repository.js";
 /**
  * Build a Mongo filter for a date range on a given field
  */
-const buildDateFilter = (field, start, end) => {
+/*const buildDateFilter = (field, start, end) => {
     const filter = {};
     if (start || end) filter[field] = {};
     if (start) filter[field]["$gte"] = new Date(start);
     if (end) filter[field]["$lte"] = new Date(end);
     return filter;
-};
+};*/
 
 export const getReports = async ({ start, end, type = 'all' } = {}) => {
     const result = {};
 
     // Visitors: count tickets from bookings (quantity) with status active
     if (type === 'all' || type === 'visitors') {
-        const bookingFilter = { status: 'active', ...buildDateFilter('bookingDate', start, end) };
+        //const bookingFilter = { status: 'active', ...buildDateFilter('bookingDate', start, end) };
         const bookings = await bookingRepo.readBookings();
         // filter in JS to avoid changing repository APIs
         const filtered = bookings.filter(b => {
