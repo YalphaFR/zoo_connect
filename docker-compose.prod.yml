@@ -4,7 +4,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile.prod
-    image: team01/frontend:1.0
+    image: zoo-connect/frontend-prod:latest
     ports:
       - "8080:8080"
     depends_on:
@@ -22,6 +22,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    image: zoo-connect/backend-prod:latest
     env_file:
       - .env
     environment:

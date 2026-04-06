@@ -4,6 +4,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile.dev
+    image: zoo-connect/frontend-dev:latest
     working_dir: /app
     ports:
       - "5173:5173"
@@ -22,6 +23,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    image: zoo-connect/backend-dev:latest
     env_file:
       - .env
     environment:
